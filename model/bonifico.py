@@ -9,7 +9,7 @@ class Bonifico:
     codice_operazione: str
     id_filiale_origine: int
     id_filiale_destinazione: int
-    data_disposizione: datetime.datetime
+    data_disposizione: datetime.datetime    # Le date le imposto già in formato Datetime
     commissione: float
     data_accredito: datetime.datetime
     importo: float

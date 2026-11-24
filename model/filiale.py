@@ -21,3 +21,4 @@ class Filiale:
 
     def __hash__(self):
         return hash(self.id)
+    # L'hash serve per esempio per poter inserire gli oggetti della classe come contenuti dei nodi

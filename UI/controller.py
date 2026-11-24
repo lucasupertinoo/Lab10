@@ -8,6 +8,7 @@ class Controller:
         self._view = view
         self._model = model
 
+    # In partenza questa è l'unica funzione che viene chiamata dalla view
     def mostra_collegamenti(self, e):
         """
         Funzione che controlla prima se il valore dell'importo inserito sia valido (es. non deve essere una stringa) e
