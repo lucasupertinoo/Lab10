@@ -1,5 +1,6 @@
 from database.DB_connect import DBConnect
 from model.filiale import Filiale
+from model.bonifico import Bonifico
 
 class DAO:
     """
@@ -8,10 +9,7 @@ class DAO:
 
     @staticmethod
     def get_filiali() -> list[Filiale] | None:
-        """
-        Restituisce tutti i parchi
-        :return: lista di tutti i Parchi
-        """
+
         cnx = DBConnect.get_connection()
         result = []
 
@@ -20,15 +18,57 @@ class DAO:
             return None
 
         cursor = cnx.cursor(dictionary=True)
-        query = """ SELECT """
+        query = """ SELECT id, codice, nome, citta, provincia FROM filiale """
         try:
             cursor.execute(query)
             for row in cursor:
                 filiale = Filiale(
                     id=row["id"],
-                    nome=row["nome"]
+                    codice=row["codice"],
+                    nome=row["nome"],
+                    citta=row["citta"],
+                    provincia=row["provincia"],
                 )
-                result.append(parco)
+                result.append(filiale)
+        except Exception as e:
+            print(f"Errore durante la query get_parchi: {e}")
+            result = None
+        finally:
+            cursor.close()
+            cnx.close()
+
+        return result
+
+    @staticmethod
+    def get_bonifici() -> list[Bonifico] | None:
+
+        cnx = DBConnect.get_connection()
+        result = []
+
+        if cnx is None:
+            print("❌ Errore di connessione al database.")
+            return None
+
+        cursor = cnx.cursor(dictionary=True)
+        query = """ SELECT LEAST(id_filiale_origine, id_filiale_destinazione) AS filiale_1,     
+                           GREATEST(id_filiale_origine, id_filiale_destinazione) AS filiale_2, 
+                           SUM(importo) AS totale, COUNT(id) AS ids
+                    FROM bonifico
+                    GROUP BY LEAST(id_filiale_origine, id_filiale_destinazione),
+                             GREATEST(id_filiale_origine, id_filiale_destinazione)                      
+                    """
+        # Mi assicuro con LEAST e GREATEST che vengano prese entrambe le coppie di filiali sia A->B che B->A
+
+        try:
+            cursor.execute(query)
+            for row in cursor:
+                bonifico = Bonifico(
+                    id_filiale_origine=row["filiale_1"],
+                    id_filiale_destinazione=row["filiale_2"],
+                    importo=row["totale"],
+                    ntransazioni=row["ids"]
+                )
+                result.append(bonifico)
         except Exception as e:
             print(f"Errore durante la query get_parchi: {e}")
             result = None

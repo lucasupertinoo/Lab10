@@ -17,4 +17,5 @@ class Controller:
         * Numero di Collegamenti
         * Lista di Collegamenti che superano l'importo indicato come soglia
         """
-        # TODO
+        if e.values.isstring():
+            return "Inserire un numero"

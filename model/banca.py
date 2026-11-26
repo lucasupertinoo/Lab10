@@ -1,4 +1,5 @@
 from dataclasses import dataclass
+# Classe non particolarmente utile
 
 @dataclass
 class Banca:
