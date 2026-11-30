@@ -18,12 +18,15 @@ class Controller:
         * Numero di Collegamenti
         * Lista di Collegamenti che superano l'importo indicato come soglia
         """
-        importo = self._view.importo_medio_minimo.value # Per prelevare il valore del textfield che è sempre una stringa
-                                                        # metto .value
+        importo = self._view.importo_medio_minimo.value # Per prelevare il valore del textfield che è sempre una stringa metto .value
+
+        if importo is None or importo.strip() == "":
+            self._view.show_alert("Inserisci un importo")
+            return
         try:
             value = float(importo)
         except ValueError:
-            self._view.show_alert("Inserisci un numero intero")
+            self._view.show_alert("Inserisci un importo valido")
             return
 
         # self._view.lista_visualizzazione.controls.append(self._model.get_num_edges())
@@ -33,7 +36,7 @@ class Controller:
         self._view.lista_visualizzazione.controls.clear()
 
         self._view.lista_visualizzazione.controls.append(ft.Text(f" Numero di filiali: {self._model.get_num_nodes()}"))
-        self._view.lista_visualizzazione.controls.append(ft.Text(f" Numero di bonifici: {self._model.get_num_edges()}"))
+        self._view.lista_visualizzazione.controls.append(ft.Text(f" Numero di collegamenti: {self._model.get_num_edges()}"))
         for f1, f2, dati in self._model.get_all_edges():
             self._view.lista_visualizzazione.controls.append(ft.Text(f"{f1} <-> {f2} | Importo medio: {dati['media']:.2f} €"))
 
