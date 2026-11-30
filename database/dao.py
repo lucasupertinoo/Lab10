@@ -1,6 +1,6 @@
 from database.DB_connect import DBConnect
 from model.filiale import Filiale
-from model.bonifico import Bonifico
+from model.collegamenti import Collegamenti
 
 class DAO:
     """
@@ -40,7 +40,7 @@ class DAO:
         return result
 
     @staticmethod
-    def get_bonifici() -> list[Bonifico] | None:
+    def get_bonifici() -> list[Collegamenti] | None:
 
         cnx = DBConnect.get_connection()
         result = []
@@ -62,13 +62,13 @@ class DAO:
         try:
             cursor.execute(query)
             for row in cursor:
-                bonifico = Bonifico(
+                collegamento = Collegamenti(
                     id_filiale_origine=row["filiale_1"],
                     id_filiale_destinazione=row["filiale_2"],
                     importo=row["totale"],
                     ntransazioni=row["ids"]
                 )
-                result.append(bonifico)
+                result.append(collegamento)
         except Exception as e:
             print(f"Errore durante la query get_parchi: {e}")
             result = None
@@ -77,3 +77,6 @@ class DAO:
             cnx.close()
 
         return result
+
+# Ho creato una nuova classe "Collegamenti" poichè, se avessi provato a dare a riga 65 la creazione di un oggetto
+# "Bonifico" popolando solo alcuni attributi della classe e non tutti, avrei avuto un errore

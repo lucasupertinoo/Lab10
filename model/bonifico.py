@@ -13,7 +13,6 @@ class Bonifico:
     commissione: float
     data_accredito: datetime.datetime
     importo: float
-    ntransazioni : int     # Aggiungo un attributo per semplificarmi il lavoro
 
     def __eq__(self, other):
         return isinstance(other, Bonifico) and self.id == other.id

@@ -26,6 +26,15 @@ class Controller:
             self._view.show_alert("Inserisci un numero intero")
             return
 
-        self._view.lista_visualizzazione.controls.append(self._model.get_num_edges())
-        self._view.lista_visualizzazione.controls.append(self._model.get_num_nodes())
-        self._view.lista_visualizzazione.controls.append(self._model.get_all_edges())
+        # self._view.lista_visualizzazione.controls.append(self._model.get_num_edges())
+        # Non andrebbe bene scrivere così dato che vengono accettati solo oggetti di flet tipo ft.Text
+
+        self._model.costruisci_grafo(value)   # Prima creo il grafo, poi lo popolo
+        self._view.lista_visualizzazione.controls.clear()
+
+        self._view.lista_visualizzazione.controls.append(ft.Text(f" Numero di filiali: {self._model.get_num_nodes()}"))
+        self._view.lista_visualizzazione.controls.append(ft.Text(f" Numero di bonifici: {self._model.get_num_edges()}"))
+        for f1, f2, dati in self._model.get_all_edges():
+            self._view.lista_visualizzazione.controls.append(ft.Text(f"{f1} <-> {f2} | Importo medio: {dati['media']:.2f} €"))
+
+        self._view.update()
