@@ -59,6 +59,10 @@ class DAO:
                     """
         # Mi assicuro con LEAST e GREATEST che vengano prese entrambe le coppie di filiali sia A->B che B->A
 
+        # Se avessi voluto prendere solo una direzione, in query in cui ad esempio devo contare delle collabs tra A e B
+        # Ma prendere sia A->B che B->A sarebbe come contare due volte la stessa collab, metto nel where una condizione
+        # non di = ma di < o >.
+
         try:
             cursor.execute(query)
             for row in cursor:
